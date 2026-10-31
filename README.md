@@ -95,7 +95,7 @@ python3.13 -m venv .venv
 
 Tests use Home Assistant and a real loopback WebSocket server that speaks the Luxio protobuf protocol. They cover discovery, reconfiguration, control mapping, library pagination, malformed replies, request cancellation/timeouts, reconnection, and integration loading/unloading. They do not control physical lights.
 
-Verified with Home Assistant 2026.2.3 on Python 3.13 and 2026.10.4 on Python 3.14. CI tests the minimum supported release and the latest release.
+Verified with Home Assistant 2026.2.3 on Python 3.13 / protobuf 6 and 2026.10.4 on Python 3.14 / protobuf 7. CI tests both combinations. The integration accepts compatible protobuf 6 and 7 runtimes to avoid downgrading Home Assistant's installed library.
 
 The protocol schema is copied from `luxio-firmware/shared/protocol/luxio.proto`; presets are copied from `luxio-homey/drivers/luxio/presets.ts`. With those repositories next to this one, regenerate the bundled assets using:
 
