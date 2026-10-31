@@ -50,7 +50,7 @@ class LuxioConfigFlow(ConfigFlow, domain=DOMAIN):
 
     async def async_step_zeroconf(self, discovery_info: ZeroconfServiceInfo) -> ConfigFlowResult:
         device_id = discovery_info.properties.get("id")
-        if not device_id:
+        if not device_id or discovery_info.properties.get("build") is None:
             return self.async_abort(reason="invalid_discovery")
         await self.async_set_unique_id(device_id)
         self._discovered = {

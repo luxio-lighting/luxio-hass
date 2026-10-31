@@ -12,6 +12,8 @@ Requires Home Assistant **2026.2 or newer** and a Luxio controller connected to 
 
 Each controller becomes one light entity. Discovery uses `_luxio._tcp.local.` and updates the address of existing devices when DHCP changes it. Manual setup works across routed networks when mDNS discovery is unavailable. Use the integration's **Reconfigure** option to change a manually configured address.
 
+Discovery requires the `build` mDNS TXT field, matching the Homey app. Older Luxio devices without this field are ignored.
+
 The repository includes HACS metadata. After hosting it on GitHub, it can be added to HACS as a custom repository of type **Integration**; it is not listed in the default HACS catalog.
 
 ## Controls

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "luxio-hass"
-version = "1.0.1"
+version = "1.0.2"
 description = "Local Home Assistant integration for Luxio LED controllers"
 requires-python = ">=3.13.2"
 dependencies = ["aiohttp>=3.11", "protobuf>=6.31.1,<8"]

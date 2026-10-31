@@ -1,11 +1,30 @@
+import json
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from homeassistant.components.zeroconf.discovery import _match_against_props
 from homeassistant.data_entry_flow import AbortFlow
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from custom_components.luxio import luxio_pb2 as pb
 from custom_components.luxio.config_flow import LuxioConfigFlow
+
+
+@pytest.mark.parametrize(
+    "properties,expected",
+    [
+        ({"id": "old-luxio"}, False),
+        ({"id": "old-luxio", "build": None}, False),
+        ({"id": "luxio-test", "build": "42"}, True),
+        ({"id": "luxio-test", "build": ""}, True),
+    ],
+)
+def test_discovery_manifest_requires_build(properties, expected):
+    manifest = json.loads(Path("custom_components/luxio/manifest.json").read_text())
+    matcher = manifest["zeroconf"][0]
+    assert matcher["type"] == "_luxio._tcp.local."
+    assert _match_against_props(matcher["properties"], properties) is expected
 
 
 @pytest.fixture
@@ -42,13 +61,40 @@ async def test_discovery_confirms_identity(flow, device):
         name="Luxio._luxio._tcp.local.",
         port=device.port,
         type="_luxio._tcp.local.",
-        properties={"id": "luxio-test", "name": "Test strip"},
+        properties={"id": "luxio-test", "name": "Test strip", "build": "42"},
     )
     result = await flow.async_step_zeroconf(info)
     assert result["step_id"] == "confirm"
     assert not device.requests
     result = await flow.async_step_confirm({})
     assert result["type"] == "create_entry"
+
+
+@pytest.mark.parametrize(
+    "properties",
+    [
+        {"id": "old-luxio", "name": "Old strip"},
+        {"id": "old-luxio", "build": None},
+        {"build": "42"},
+    ],
+)
+async def test_discovery_rejects_legacy_or_missing_identity(flow, properties):
+    flow.context = {"source": "zeroconf"}
+    info = ZeroconfServiceInfo(
+        ip_address="127.0.0.1",
+        ip_addresses=["127.0.0.1"],
+        hostname="luxio.local.",
+        name="Luxio._luxio._tcp.local.",
+        port=80,
+        type="_luxio._tcp.local.",
+        properties=properties,
+    )
+    with patch("custom_components.luxio.config_flow.LuxioClient.connect") as connect:
+        result = await flow.async_step_zeroconf(info)
+    assert result["type"] == "abort"
+    assert result["reason"] == "invalid_discovery"
+    assert flow.unique_id is None
+    connect.assert_not_called()
 
 
 async def test_duplicate_updates_address(flow, hass, entry, device):
