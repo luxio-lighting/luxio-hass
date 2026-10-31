@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luxio-hass"
+version = "1.0.0"
+description = "Local Home Assistant integration for Luxio LED controllers"
+requires-python = ">=3.13.2"
+dependencies = ["aiohttp>=3.11", "protobuf>=6.31.1,<7"]
+
+[tool.setuptools.packages.find]
+include = ["custom_components*"]
+
+[tool.setuptools.package-data]
+"custom_components.luxio" = ["*.json", "*.yaml", "*.proto", "translations/*.json"]
+
+[project.optional-dependencies]
+dev = ["homeassistant==2026.2.3", "pytest>=8", "pytest-asyncio>=1", "ruff", "grpcio-tools==1.76.0"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["luxio_pb2.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

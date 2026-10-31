@@ -1,0 +1,33 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - python: "3.13"
+            homeassistant: "homeassistant==2026.2.3"
+          - python: "3.14"
+            homeassistant: "homeassistant"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '${{ matrix.homeassistant }}' 'protobuf==6.33.6' pytest pytest-asyncio ruff
+      - run: python -m pytest -q
+      - run: ruff check .
+      - run: ruff format --check .
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master

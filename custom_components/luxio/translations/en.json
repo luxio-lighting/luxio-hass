@@ -1,0 +1,29 @@
+{
+  "title": "Luxio",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Connect to Luxio",
+        "description": "Enter your controller's local IP address or hostname.",
+        "data": {"host": "Host", "port": "Port"}
+      },
+      "confirm": {
+        "title": "Add {name}",
+        "description": "Add this Luxio controller to Home Assistant?"
+      },
+      "reconfigure": {
+        "title": "Change controller address",
+        "description": "Enter the new address of the same Luxio controller.",
+        "data": {"host": "Host", "port": "Port"}
+      }
+    },
+    "error": {"cannot_connect": "Unable to connect to the Luxio controller. Check its address and network connection."},
+    "abort": {
+      "already_configured": "This Luxio controller is already configured.",
+      "invalid_discovery": "The discovered device did not provide a Luxio device ID.",
+      "unique_id_mismatch": "This address belongs to a different Luxio controller.",
+      "reconfigure_successful": "The controller address was updated."
+    }
+  }
+}

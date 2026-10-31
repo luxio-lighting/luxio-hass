@@ -1,0 +1,62 @@
+set_gradient:
+  name: Set gradient
+  description: Display a gradient of two to eight RGB colors without saving it to the controller.
+  target:
+    entity:
+      integration: luxio
+      domain: light
+  fields:
+    colors:
+      name: Colors
+      description: Two to eight six-digit RGB hex colors, in order.
+      required: true
+      example: '["#ff0000", "#00ff00", "#0000ff"]'
+      selector:
+        object:
+set_saved_item:
+  name: Set saved item
+  description: Run a color, gradient, or animation stored on the controller.
+  target:
+    entity:
+      integration: luxio
+      domain: light
+  fields:
+    kind:
+      name: Kind
+      required: true
+      selector:
+        select:
+          options: [color, gradient, animation]
+    item_id:
+      name: Item ID
+      description: The saved item's ID, shown in brackets in the light's effect list.
+      required: true
+      selector:
+        text:
+set_preset:
+  name: Set preset
+  description: Apply a bundled Luxio color, gradient, or animation preset.
+  target:
+    entity:
+      integration: luxio
+      domain: light
+  fields:
+    kind:
+      name: Kind
+      required: true
+      selector:
+        select:
+          options: [color, gradient, animation]
+    preset_id:
+      name: Preset ID
+      description: The preset's ID from presets.json, for example ruby.
+      required: true
+      selector:
+        text:
+refresh_library:
+  name: Refresh library
+  description: Refresh saved colors, gradients, and animations in the light's effect list.
+  target:
+    entity:
+      integration: luxio
+      domain: light
