@@ -1,4 +1,7 @@
-# Luxio for Home Assistant
+<div align="center">
+  <img src="docs/images/luxio-logo.png" alt="Luxio logo" width="80" />
+  <h1>Luxio for Home Assistant</h1>
+</div>
 
 A custom integration for [Luxio](https://luxio.lighting) LED controllers. Connects directly over your local network using the same protobuf WebSocket API as the Luxio Homey app. No account or cloud connection is required.
 
