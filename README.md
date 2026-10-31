@@ -6,15 +6,32 @@ Requires Home Assistant **2026.2 or newer** and a Luxio controller connected to 
 
 ## Installation
 
+### HACS
+
+With [HACS](https://www.hacs.dev/docs/use/) installed, add Luxio as a [custom repository](https://hacs.dev/docs/faq/custom_repositories/):
+
+1. Open **HACS** in Home Assistant.
+2. Open the **⋮** menu in the top-right corner and choose **Custom repositories**.
+3. Enter [https://github.com/luxio-lighting/luxio-hass](https://github.com/luxio-lighting/luxio-hass) as the repository URL.
+4. Select **Integration** as the type and click **Add**.
+5. Search for **Luxio** in HACS, open it, and click **Download**.
+6. Restart Home Assistant, then add your controller as described below.
+
+For future updates, update Luxio through HACS and restart Home Assistant.
+
+### Manual installation
+
 1. Copy `custom_components/luxio` into your Home Assistant configuration directory, so it contains `custom_components/luxio/manifest.json`.
 2. Restart Home Assistant.
-3. Open **Settings → Devices & services** and configure the discovered Luxio controller. Alternatively, choose **Add integration → Luxio**, then enter its IP address or hostname and port (normally `80`).
+3. Add your controller as described below.
+
+### Add your controller
+
+Open **Settings → Devices & services** and configure the discovered Luxio controller. Alternatively, choose **Add integration → Luxio**, then enter its IP address or hostname and port (normally `80`).
 
 Each controller becomes one light entity. Discovery uses `_luxio._tcp.local.` and updates the address of existing devices when DHCP changes it. Manual setup works across routed networks when mDNS discovery is unavailable. Use the integration's **Reconfigure** option to change a manually configured address.
 
 Discovery requires the `build` mDNS TXT field, matching the Homey app. Older Luxio devices without this field are ignored.
-
-The repository includes HACS metadata. After hosting it on GitHub, it can be added to HACS as a custom repository of type **Integration**; it is not listed in the default HACS catalog.
 
 ## Controls
 
