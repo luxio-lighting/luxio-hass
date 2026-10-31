@@ -7,7 +7,7 @@
   "integration_type": "device",
   "iot_class": "local_push",
   "requirements": ["protobuf>=6.31.1,<8"],
-  "version": "1.0.2",
+  "version": "1.0.3",
   "zeroconf": [
     {
       "type": "_luxio._tcp.local.",

@@ -7,6 +7,8 @@ A custom integration for [Luxio](https://luxio.lighting) LED controllers. Connec
 
 Requires Home Assistant **2026.2 or newer** and a Luxio controller connected to the same reachable network.
 
+The integration includes the Luxio logo for Home Assistant's integration screens (Home Assistant 2026.3 or newer).
+
 ## Installation
 
 ### HACS
