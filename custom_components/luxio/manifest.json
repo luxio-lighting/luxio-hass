@@ -1,6 +1,7 @@
 {
   "domain": "luxio",
   "name": "Luxio",
+  "categories": ["lighting.led_strips_controllers"],
   "codeowners": ["@WeeJeWel"],
   "config_flow": true,
   "documentation": "https://github.com/luxio-lighting/luxio-hass#readme",

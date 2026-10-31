@@ -130,3 +130,7 @@ The protocol schema is copied from `luxio-firmware/shared/protocol/luxio.proto`;
 Use `--check` to verify they are in sync without modifying files. The generated Python protobuf module is included, so installing this integration does not require a compiler or the sibling repositories.
 
 The integration follows Home Assistant's [config flow](https://developers.home-assistant.io/docs/config_entries_config_flow_handler/), [light entity](https://developers.home-assistant.io/docs/core/entity/light/), and [push update](https://developers.home-assistant.io/docs/integration_fetching_data/) APIs.
+
+## License
+
+[MIT](LICENSE).
