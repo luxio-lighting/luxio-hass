@@ -11,18 +11,27 @@ The integration includes the Luxio logo for Home Assistant's integration screens
 
 ## Installation
 
-### HACS
+### Home Assistant Marketplace
 
-With [HACS](https://www.hacs.dev/docs/use/) installed, add Luxio as a [custom repository](https://hacs.dev/docs/faq/custom_repositories/):
+Luxio is available in the Home Assistant Marketplace, included with Home Assistant **2026.11 or newer**.
 
-1. Open **HACS** in Home Assistant.
-2. Open the **⋮** menu in the top-right corner and choose **Custom repositories**.
-3. Enter [https://github.com/luxio-lighting/luxio-hass](https://github.com/luxio-lighting/luxio-hass) as the repository URL.
-4. Select **Integration** as the type and click **Add**.
-5. Search for **Luxio** in HACS, open it, and click **Download**.
-6. Restart Home Assistant, then add your controller as described below.
+**[Add to Home Assistant »](https://my.home-assistant.io/redirect/hacs_repository/?owner=luxio-lighting&repository=luxio-hass&category=integration)**
 
-For future updates, update Luxio through HACS and restart Home Assistant.
+1. Follow the link above, or open **Settings → Marketplace** and search for **Luxio**.
+2. Open Luxio and select **Install**, then confirm the version in the dialog.
+3. Restart Home Assistant if prompted, then [add your controller](#add-your-controller).
+
+Future updates appear under **Settings → Updates**. Restart Home Assistant after updating Luxio.
+
+### HACS on older Home Assistant versions
+
+On Home Assistant **2026.2–2026.10**, install [HACS](https://www.hacs.dev/docs/use/) first. The **Add to Home Assistant** link above opens Luxio in HACS on these versions.
+
+1. Open **HACS** and search for **Luxio**.
+2. Open Luxio and select **Download**.
+3. Restart Home Assistant, then [add your controller](#add-your-controller).
+
+Luxio is listed in the catalog, so you do not need to add a custom repository. For future updates, update Luxio through HACS and restart Home Assistant.
 
 ### Manual installation
 
