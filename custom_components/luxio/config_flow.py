@@ -58,7 +58,11 @@ class LuxioConfigFlow(ConfigFlow, domain=DOMAIN):
             CONF_PORT: discovery_info.port or DEFAULT_PORT,
         }
         self._abort_if_unique_id_configured(updates=self._discovered)
-        self._name = discovery_info.properties.get("name") or "Luxio"
+        self._name = (
+            discovery_info.properties.get("name")
+            or discovery_info.name.removesuffix(f".{discovery_info.type}")
+            or "Luxio"
+        )
         self.context["title_placeholders"] = {"name": self._name}
         return await self.async_step_confirm()
 

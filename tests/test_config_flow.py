@@ -58,16 +58,47 @@ async def test_discovery_confirms_identity(flow, device):
         ip_address="127.0.0.1",
         ip_addresses=["127.0.0.1"],
         hostname="luxio.local.",
-        name="Luxio._luxio._tcp.local.",
+        name="Test strip._luxio._tcp.local.",
         port=device.port,
         type="_luxio._tcp.local.",
-        properties={"id": "luxio-test", "name": "Test strip", "build": "42"},
+        properties={"id": "luxio-test", "build": "42", "strip": "WS2805"},
     )
     result = await flow.async_step_zeroconf(info)
     assert result["step_id"] == "confirm"
+    assert flow.context["title_placeholders"] == {"name": "Test strip"}
+    assert result["description_placeholders"] == {"name": "Test strip"}
     assert not device.requests
     result = await flow.async_step_confirm({})
     assert result["type"] == "create_entry"
+    assert result["title"] == "Test strip"
+
+
+@pytest.mark.parametrize(
+    "service_name,txt_name,expected",
+    [
+        ("Living room._luxio._tcp.local.", "", "Living room"),
+        ("Café. Strip._luxio._tcp.local.", None, "Café. Strip"),
+        ("Old name._luxio._tcp.local.", "New name", "New name"),
+        ("._luxio._tcp.local.", None, "Luxio"),
+    ],
+)
+async def test_discovery_names(flow, service_name, txt_name, expected):
+    flow.context = {"source": "zeroconf"}
+    info = ZeroconfServiceInfo(
+        ip_address="127.0.0.1",
+        ip_addresses=["127.0.0.1"],
+        hostname="luxio.local.",
+        name=service_name,
+        port=80,
+        type="_luxio._tcp.local.",
+        properties={"id": "luxio-test", "name": txt_name, "build": "42"},
+    )
+    with patch("custom_components.luxio.config_flow.LuxioClient.connect") as connect:
+        result = await flow.async_step_zeroconf(info)
+    assert result["step_id"] == "confirm"
+    assert flow.context["title_placeholders"] == {"name": expected}
+    assert result["description_placeholders"] == {"name": expected}
+    connect.assert_not_called()
 
 
 @pytest.mark.parametrize(
